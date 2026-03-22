@@ -1,0 +1,14 @@
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\bin\Release\net8.0\LmsClient.exe
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\bin\Release\net8.0\LmsClient.deps.json
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\bin\Release\net8.0\LmsClient.runtimeconfig.json
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\bin\Release\net8.0\LmsClient.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\bin\Release\net8.0\LmsClient.pdb
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.GeneratedMSBuildEditorConfig.editorconfig
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.AssemblyInfoInputs.cache
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.AssemblyInfo.cs
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.csproj.CoreCompileInputs.cache
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\refint\LmsClient.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.pdb
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\LmsClient.genruntimeconfig.cache
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient\obj\Release\net8.0\ref\LmsClient.dll
