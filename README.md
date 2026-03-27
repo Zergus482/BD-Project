@@ -62,12 +62,12 @@ make PGPREFIX="C:/Program Files/PostgreSQL/16"
 ```
 
 Строка подключения по умолчанию в коде:  
-`host=127.0.0.1 port=5432 dbname=lms user=postgres password=postgres`
+`host=pvot-cluster.tstu.tver.ru port=5432 dbname=lms user=mpi`
 
 Переопределение через переменную окружения **`LMS_PGCONN`** или второй аргумент командной строки:
 
 ```bash
-export LMS_PGCONN="host=127.0.0.1 dbname=lms user=postgres password=ВАШ_ПАРОЛЬ"
+export LMS_PGCONN="host=pvot-cluster.tstu.tver.ru port=5432 dbname=lms user=mpi password=ВАШ_ПАРОЛЬ"
 ./lms_server
 ```
 

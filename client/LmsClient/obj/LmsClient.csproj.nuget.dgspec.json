@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj": {}
+    "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj": {}
   },
   "projects": {
-    "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj": {
+    "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj",
+        "projectUniqueName": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj",
         "projectName": "LmsClient",
-        "projectPath": "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj",
+        "projectPath": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj",
         "packagesPath": "C:\\Users\\Шалом\\.nuget\\packages\\",
-        "outputPath": "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\obj\\",
+        "outputPath": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

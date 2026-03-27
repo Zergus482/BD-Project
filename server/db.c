@@ -7,19 +7,23 @@
 static PGconn *g_conn;
 static char g_err[512];
 
+/* Возвращает последнее сообщение об ошибке БД для API-слоя. */
 const char *db_last_error(void) {
     return g_err[0] ? g_err : "unknown error";
 }
 
+/* Сохраняет текст ошибки в общий буфер. */
 static void set_err(const char *msg) {
     snprintf(g_err, sizeof g_err, "%s", msg ? msg : "error");
 }
 
+/* Сохраняет ошибку libpq с контекстом операции. */
 static void set_err_pq(const char *ctx) {
     const char *e = PQerrorMessage(g_conn);
     snprintf(g_err, sizeof g_err, "%s: %s", ctx, e ? e : "?");
 }
 
+/* Открывает подключение к PostgreSQL по conninfo. */
 int db_init(const char *conninfo) {
     g_conn = PQconnectdb(conninfo ? conninfo : "");
     if (PQstatus(g_conn) != CONNECTION_OK) {
@@ -32,6 +36,7 @@ int db_init(const char *conninfo) {
     return 0;
 }
 
+/* Закрывает активное подключение к PostgreSQL. */
 void db_shutdown(void) {
     if (g_conn) {
         PQfinish(g_conn);
@@ -39,10 +44,12 @@ void db_shutdown(void) {
     }
 }
 
+/* Возвращает сырой указатель на PGconn (для возможного расширения). */
 PGconn *db_conn(void) {
     return g_conn;
 }
 
+/* Регистрирует пользователя и создает пустой профиль, возвращает его user_id. */
 int db_register_user(const char *name,
                      const char *email,
                      const char *password,
@@ -86,6 +93,7 @@ int db_register_user(const char *name,
     return 0;
 }
 
+/* Проверяет логин/пароль и возвращает id, имя и роль пользователя. */
 int db_login(const char *email,
              const char *password,
              int *out_user_id,
@@ -118,6 +126,7 @@ int db_login(const char *email,
     return 0;
 }
 
+/* Возвращает JSON-массив курсов с преподавателем. */
 int db_list_courses(char *json_out, size_t cap) {
     if (!g_conn)
         return -1;
@@ -176,6 +185,7 @@ int db_list_courses(char *json_out, size_t cap) {
     return 0;
 }
 
+/* Записывает пользователя на курс (повторная запись игнорируется). */
 int db_enroll(int user_id, int course_id) {
     if (!g_conn)
         return -1;
@@ -199,6 +209,7 @@ int db_enroll(int user_id, int course_id) {
     return 0;
 }
 
+/* Возвращает JSON-массив уроков указанного курса. */
 int db_list_lessons(int course_id, char *json_out, size_t cap) {
     if (!g_conn)
         return -1;
@@ -254,6 +265,7 @@ int db_list_lessons(int course_id, char *json_out, size_t cap) {
     return 0;
 }
 
+/* Возвращает JSON-массив заданий по курсу. */
 int db_list_assignments(int course_id, char *json_out, size_t cap) {
     if (!g_conn)
         return -1;
@@ -301,6 +313,7 @@ int db_list_assignments(int course_id, char *json_out, size_t cap) {
     return 0;
 }
 
+/* Создает или обновляет отправку задания от пользователя. */
 int db_submit_assignment(int user_id, int assignment_id, const char *file_url) {
     if (!g_conn)
         return -1;
@@ -325,6 +338,7 @@ int db_submit_assignment(int user_id, int assignment_id, const char *file_url) {
     return 0;
 }
 
+/* Возвращает тест с вопросами и вариантами ответов (без флагов правильности). */
 int db_get_quiz(int quiz_id, char *json_out, size_t cap) {
     if (!g_conn)
         return -1;
@@ -439,6 +453,7 @@ int db_get_quiz(int quiz_id, char *json_out, size_t cap) {
     return 0;
 }
 
+/* Сохраняет ответы пользователя на тест и вычисляет correct/total. */
 int db_submit_quiz(int user_id,
                    int quiz_id,
                    const int *question_ids,

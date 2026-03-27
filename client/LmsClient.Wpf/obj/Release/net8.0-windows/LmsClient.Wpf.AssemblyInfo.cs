@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LmsClient.Wpf")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2b0f1aebacb1abfd8818143925e5729831257f1b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c35c3b267a70403348b04b91eab6d27d5257d1e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("LmsClient.Wpf")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LmsClient.Wpf")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

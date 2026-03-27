@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Формирует успешный JSON-ответ и при необходимости добавляет дополнительные поля. */
 static void respond_ok(char *buf, size_t cap, const char *extra_kv) {
     if (!extra_kv || !*extra_kv)
         snprintf(buf, cap, "{\"ok\":true}");
@@ -11,6 +12,7 @@ static void respond_ok(char *buf, size_t cap, const char *extra_kv) {
         snprintf(buf, cap, "{\"ok\":true,%s}", extra_kv);
 }
 
+/* Формирует JSON-ошибку с безопасным экранированием текста сообщения. */
 static void respond_err(char *buf, size_t cap, const char *msg) {
     char esc[1024];
     if (json_escape_string(msg, esc, sizeof esc) < 0)
@@ -19,6 +21,7 @@ static void respond_err(char *buf, size_t cap, const char *msg) {
         snprintf(buf, cap, "{\"ok\":false,\"error\":%s}", esc);
 }
 
+/* Главный роутер API: разбирает action и вызывает соответствующую бизнес-логику. */
 void handle_request(const char *json_line, char *response, size_t response_cap) {
     char action[64];
     if (json_get_str(json_line, "action", action, sizeof action) < 0) {

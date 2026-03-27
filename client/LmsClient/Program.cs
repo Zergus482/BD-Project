@@ -17,6 +17,7 @@ internal static class Program
     private static int? _userId;
     private static string _userName = "";
 
+    // Отправляет один JSON-запрос на TCP-сервер и возвращает одну JSON-строку ответа.
     private static async Task<string> SendAsync(string jsonLine, CancellationToken ct = default)
     {
         using var client = new TcpClient();
@@ -30,6 +31,7 @@ internal static class Program
         return line ?? "";
     }
 
+    // Печатает JSON красиво (pretty-print), либо исходную строку если это невалидный JSON.
     private static void PrintJson(string line)
     {
         try
@@ -43,6 +45,7 @@ internal static class Program
         }
     }
 
+    // Точка входа консольного клиента: меню и цикл обработки команд пользователя.
     private static async Task Main()
     {
         Console.OutputEncoding = Encoding.UTF8;
@@ -102,6 +105,7 @@ internal static class Program
         }
     }
 
+    // Регистрирует нового пользователя через action=register.
     private static async Task RegisterAsync()
     {
         Console.Write("Name: ");
@@ -128,6 +132,7 @@ internal static class Program
         PrintJson(resp);
     }
 
+    // Выполняет вход и сохраняет user_id текущей сессии.
     private static async Task LoginAsync()
     {
         Console.Write("Email: ");
@@ -156,6 +161,7 @@ internal static class Program
         }
     }
 
+    // Загружает и показывает список курсов.
     private static async Task ListCoursesAsync()
     {
         var req = new { action = "list_courses" };
@@ -164,6 +170,7 @@ internal static class Program
         PrintJson(resp);
     }
 
+    // Записывает текущего пользователя на выбранный курс.
     private static async Task EnrollAsync()
     {
         RequireUser();
@@ -180,6 +187,7 @@ internal static class Program
         PrintJson(resp);
     }
 
+    // Загружает и выводит уроки по ID курса.
     private static async Task ListLessonsAsync()
     {
         Console.Write("Course id: ");
@@ -195,6 +203,7 @@ internal static class Program
         PrintJson(resp);
     }
 
+    // Загружает задания курса и при желании отправляет решение.
     private static async Task AssignmentsAsync()
     {
         RequireUser();
@@ -230,6 +239,7 @@ internal static class Program
         PrintJson(r2);
     }
 
+    // Загружает тест, собирает ответы пользователя и отправляет результат.
     private static async Task QuizAsync()
     {
         RequireUser();
@@ -295,6 +305,7 @@ internal static class Program
         PrintJson(final);
     }
 
+    // Проверяет, что пользователь вошел в систему перед защищенными действиями.
     private static void RequireUser()
     {
         if (_userId is null)

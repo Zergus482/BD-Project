@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj": {}
+    "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj": {}
   },
   "projects": {
-    "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj": {
+    "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj",
+        "projectUniqueName": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj",
         "projectName": "LmsClient.Wpf",
-        "projectPath": "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj",
+        "projectPath": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\LmsClient.Wpf.csproj",
         "packagesPath": "C:\\Users\\Шалом\\.nuget\\packages\\",
-        "outputPath": "A:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\obj\\",
+        "outputPath": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient.Wpf\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

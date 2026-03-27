@@ -1,170 +1,103 @@
 <Window x:Class="LmsClient.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="LMS — клиент"
-        Height="720" Width="980"
-        MinHeight="560" MinWidth="800"
-        Background="{StaticResource BgBrush}"
+        Title="LMS Student Client"
+        Height="700" Width="980"
         WindowStartupLocation="CenterScreen">
-  <DockPanel>
-    <!-- Верхняя панель: подключение и сессия -->
-    <Border DockPanel.Dock="Top" Background="{StaticResource CardBrush}" Padding="16,12" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
-      <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto"/>
-          <ColumnDefinition Width="120"/>
-          <ColumnDefinition Width="Auto"/>
-          <ColumnDefinition Width="80"/>
-          <ColumnDefinition Width="*"/>
-          <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-        <TextBlock Grid.Column="0" Text="Хост" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextMutedBrush}"/>
-        <TextBox x:Name="TxtHost" Grid.Column="1" Text="127.0.0.1" VerticalAlignment="Center"/>
-        <TextBlock Grid.Column="2" Text="Порт" VerticalAlignment="Center" Margin="16,0,8,0" Foreground="{StaticResource TextMutedBrush}"/>
-        <TextBox x:Name="TxtPort" Grid.Column="3" Text="8765" VerticalAlignment="Center"/>
-        <TextBlock x:Name="TxtSession" Grid.Column="4" VerticalAlignment="Center" Margin="24,0,0,0"
-                   Text="Не выполнен вход" Foreground="{StaticResource TextMutedBrush}" FontWeight="SemiBold"/>
-        <Button x:Name="BtnLogout" Grid.Column="5" Content="Выйти" Click="BtnLogout_Click" IsEnabled="False" Margin="0"/>
-      </Grid>
-    </Border>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <Grid Margin="16">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="320" MinWidth="280"/>
-        <ColumnDefinition Width="16"/>
-        <ColumnDefinition Width="*"/>
-      </Grid.ColumnDefinitions>
-
-      <!-- Левая колонка: вход и регистрация -->
-      <StackPanel Grid.Column="0">
-        <GroupBox Header="Вход" Background="{StaticResource CardBrush}">
-          <StackPanel>
-            <TextBlock Text="Email" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-            <TextBox x:Name="TxtLoginEmail"/>
-            <TextBlock Text="Пароль" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-            <PasswordBox x:Name="TxtLoginPassword" Margin="0,2,0,8"/>
-            <Button Content="Войти" Click="BtnLogin_Click" HorizontalAlignment="Left" IsDefault="True"/>
-          </StackPanel>
+        <GroupBox Header="Подключение">
+            <StackPanel Orientation="Horizontal" Margin="8">
+                <TextBlock Text="Host:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtHost" Width="220" Margin="8,0,12,0" Text="127.0.0.1"/>
+                <TextBlock Text="Port:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtPort" Width="80" Margin="8,0,12,0" Text="8765"/>
+                <TextBlock x:Name="TxtSession" VerticalAlignment="Center" Text="Не выполнен вход"/>
+                <Button x:Name="BtnLogout" Content="Выйти" Margin="12,0,0,0" Click="BtnLogout_Click" IsEnabled="False"/>
+            </StackPanel>
         </GroupBox>
 
-        <GroupBox Header="Регистрация" Background="{StaticResource CardBrush}">
-          <StackPanel>
-            <TextBlock Text="Имя" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-            <TextBox x:Name="TxtRegName"/>
-            <TextBlock Text="Email" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-            <TextBox x:Name="TxtRegEmail"/>
-            <TextBlock Text="Пароль" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-            <PasswordBox x:Name="TxtRegPassword" Margin="0,2,0,8"/>
-            <TextBlock Text="Роль" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-            <ComboBox x:Name="CmbRole" Margin="0,2,0,8" SelectedIndex="0">
-              <ComboBoxItem Content="student" Tag="student"/>
-              <ComboBoxItem Content="teacher" Tag="teacher"/>
-              <ComboBoxItem Content="admin" Tag="admin"/>
-            </ComboBox>
-            <Button Content="Зарегистрироваться" Click="BtnRegister_Click" HorizontalAlignment="Left"/>
-          </StackPanel>
+        <Grid Grid.Row="1" Margin="0,10,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Регистрация / вход" Margin="0,0,6,0">
+                <StackPanel Margin="8">
+                    <TextBlock Text="Name"/>
+                    <TextBox x:Name="TxtRegName"/>
+                    <TextBlock Text="Email"/>
+                    <TextBox x:Name="TxtRegEmail"/>
+                    <TextBlock Text="Password"/>
+                    <PasswordBox x:Name="TxtRegPassword"/>
+                    <TextBlock Text="Role"/>
+                    <ComboBox x:Name="CmbRole" SelectedIndex="0">
+                        <ComboBoxItem Content="student"/>
+                        <ComboBoxItem Content="teacher"/>
+                        <ComboBoxItem Content="admin"/>
+                    </ComboBox>
+                    <Button Content="Register" Margin="0,8,0,0" Click="BtnRegister_Click"/>
+
+                    <Separator Margin="0,10,0,10"/>
+                    <TextBlock Text="Login email"/>
+                    <TextBox x:Name="TxtLoginEmail"/>
+                    <TextBlock Text="Login password"/>
+                    <PasswordBox x:Name="TxtLoginPassword"/>
+                    <Button Content="Login" Margin="0,8,0,0" Click="BtnLogin_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="Действия LMS" Margin="6,0,0,0">
+                <StackPanel Margin="8">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="List courses" Click="BtnListCourses_Click"/>
+                        <TextBlock Text="Course ID:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                        <TextBox x:Name="TxtCourseId" Width="80"/>
+                        <Button Content="Enroll" Margin="8,0,0,0" Click="BtnEnroll_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="List lessons by course" Click="BtnListLessons_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="List assignments" Click="BtnListAssignments_Click"/>
+                        <TextBlock Text="Assignment ID:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                        <TextBox x:Name="TxtAssignmentId" Width="90"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="File URL:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtFileUrl" Width="280" Margin="8,0,0,0"/>
+                        <Button Content="Submit assignment" Margin="8,0,0,0" Click="BtnSubmitAssignment_Click"/>
+                    </StackPanel>
+
+                    <Separator Margin="0,10,0,10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Quiz ID:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtQuizId" Width="80" Margin="8,0,0,0"/>
+                        <Button Content="Load quiz" Margin="8,0,0,0" Click="BtnLoadQuiz_Click"/>
+                    </StackPanel>
+                    <TextBlock Margin="0,8,0,0" Text="Ответы в формате: questionId:answerId,questionId:answerId"/>
+                    <TextBox x:Name="TxtQuizAnswers" Margin="0,4,0,0"/>
+                    <Button Content="Submit quiz answers" Margin="0,8,0,0" Click="BtnSubmitQuiz_Click"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <GroupBox Grid.Row="2" Header="Ответы сервера / лог">
+            <TextBox x:Name="TxtLog"
+                     Margin="8"
+                     IsReadOnly="True"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     FontFamily="Consolas"/>
         </GroupBox>
-      </StackPanel>
-
-      <!-- Правая колонка: вкладки -->
-      <TabControl Grid.Column="2" Background="Transparent" BorderThickness="0">
-        <TabItem Header="Курсы">
-          <DockPanel Margin="0,8,0,0">
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-              <Button Content="Обновить список" Click="BtnRefreshCourses_Click"/>
-              <Button Content="Записаться на курс" Click="BtnEnroll_Click"/>
-              <TextBlock Text="ID курса:" VerticalAlignment="Center" Margin="8,0,4,0" Foreground="{StaticResource TextMutedBrush}"/>
-              <TextBox x:Name="TxtEnrollCourseId" Width="72" VerticalAlignment="Center"/>
-            </StackPanel>
-            <DataGrid x:Name="GridCourses" AutoGenerateColumns="False" IsReadOnly="True"
-                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                      Background="{StaticResource CardBrush}" BorderBrush="#E2E8F0">
-              <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
-                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
-                <DataGridTextColumn Header="Преподаватель" Binding="{Binding Teacher}" Width="140"/>
-              </DataGrid.Columns>
-            </DataGrid>
-          </DockPanel>
-        </TabItem>
-
-        <TabItem Header="Уроки">
-          <DockPanel Margin="0,8,0,0">
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-              <TextBlock Text="ID курса" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextMutedBrush}"/>
-              <TextBox x:Name="TxtLessonsCourseId" Width="80" VerticalAlignment="Center"/>
-              <Button Content="Загрузить уроки" Click="BtnLoadLessons_Click"/>
-            </StackPanel>
-            <DataGrid x:Name="GridLessons" AutoGenerateColumns="False" IsReadOnly="True"
-                      HeadersVisibility="Column" Background="{StaticResource CardBrush}" BorderBrush="#E2E8F0">
-              <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
-                <DataGridTextColumn Header="Модуль" Binding="{Binding ModuleTitle}" Width="120"/>
-                <DataGridTextColumn Header="Урок" Binding="{Binding Title}" Width="*"/>
-              </DataGrid.Columns>
-            </DataGrid>
-          </DockPanel>
-        </TabItem>
-
-        <TabItem Header="Задания">
-          <DockPanel Margin="0,8,0,0">
-            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-              <StackPanel Orientation="Horizontal">
-                <TextBlock Text="ID курса" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextMutedBrush}"/>
-                <TextBox x:Name="TxtAssignCourseId" Width="80" VerticalAlignment="Center"/>
-                <Button Content="Список заданий" Click="BtnLoadAssignments_Click"/>
-              </StackPanel>
-              <Separator Margin="0,12,0,12"/>
-              <TextBlock Text="Сдать работу" FontWeight="SemiBold" Margin="0,0,0,4"/>
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto"/>
-                  <ColumnDefinition Width="100"/>
-                  <ColumnDefinition Width="Auto"/>
-                  <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                  <RowDefinition Height="Auto"/>
-                  <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="ID задания" VerticalAlignment="Center" Margin="0,0,8,8"/>
-                <TextBox x:Name="TxtSubmitAssignId" Grid.Row="0" Grid.Column="1" Margin="0,0,16,8"/>
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="URL файла" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                <TextBox x:Name="TxtSubmitFileUrl" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"/>
-              </Grid>
-              <Button Content="Отправить" Click="BtnSubmitAssignment_Click" HorizontalAlignment="Left" Margin="0,8,0,0"/>
-            </StackPanel>
-            <DataGrid x:Name="GridAssignments" AutoGenerateColumns="False" IsReadOnly="True"
-                      HeadersVisibility="Column" Background="{StaticResource CardBrush}" BorderBrush="#E2E8F0">
-              <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
-                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
-                <DataGridTextColumn Header="Дедлайн" Binding="{Binding Deadline}" Width="160"/>
-              </DataGrid.Columns>
-            </DataGrid>
-          </DockPanel>
-        </TabItem>
-
-        <TabItem Header="Тест">
-          <DockPanel Margin="0,8,0,0">
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
-              <TextBlock Text="ID теста" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextMutedBrush}"/>
-              <TextBox x:Name="TxtQuizId" Width="80" VerticalAlignment="Center"/>
-              <Button Content="Загрузить вопросы" Click="BtnLoadQuiz_Click"/>
-              <Button Content="Отправить ответы" Click="BtnSubmitQuiz_Click" Margin="16,0,0,0"/>
-            </StackPanel>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-              <StackPanel x:Name="QuizQuestionsPanel" Background="{StaticResource CardBrush}" MinHeight="120"/>
-            </ScrollViewer>
-          </DockPanel>
-        </TabItem>
-
-        <TabItem Header="Ответ сервера">
-          <TextBox x:Name="TxtLog" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
-                   VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"
-                   Background="#1E293B" Foreground="#E2E8F0" Margin="0,8,0,0"/>
-        </TabItem>
-      </TabControl>
     </Grid>
-  </DockPanel>
 </Window>

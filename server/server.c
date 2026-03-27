@@ -21,6 +21,7 @@ typedef SOCKET socket_t;
 #define CLOSESOCK(s) closesocket(s)
 #define SOCKERR WSAGetLastError()
 static int winsock_ready = 0;
+/* Инициализирует Winsock один раз перед работой TCP-сокетов на Windows. */
 static void winsock_once(void) {
     if (!winsock_ready) {
         WSADATA w;
@@ -50,6 +51,7 @@ typedef struct {
     socket_t fd;
 } client_arg_t;
 
+/* Обрабатывает одно клиентское подключение: читает 1 JSON-строку и отправляет 1 JSON-ответ. */
 static void *client_thread(void *arg) {
     client_arg_t *ca = (client_arg_t *)arg;
     socket_t cfd = ca->fd;
@@ -111,6 +113,7 @@ static void *client_thread(void *arg) {
 
 static volatile sig_atomic_t stop_flag = 0;
 
+/* Обработчик Ctrl+C: выставляет флаг завершения серверного цикла. */
 static void on_sigint(int sig) {
     (void)sig;
     stop_flag = 1;
@@ -119,8 +122,9 @@ static void on_sigint(int sig) {
 int main(int argc, char **argv) {
     int port = DEFAULT_PORT;
     const char *conninfo = getenv("LMS_PGCONN");
+    /* Дефолт под ваш сервер БД; пароль лучше передавать через LMS_PGCONN. */
     if (!conninfo || !*conninfo)
-        conninfo = "host=127.0.0.1 port=5432 dbname=lms user=postgres password=postgres";
+        conninfo = "host=pvot-cluster.tstu.tver.ru port=5432 dbname=lms user=mpi";
 
     if (argc >= 2)
         port = atoi(argv[1]);

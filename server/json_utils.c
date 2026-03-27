@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Экранирует строку по правилам JSON и оборачивает результат в двойные кавычки. */
 int json_escape_string(const char *src, char *out, size_t out_cap) {
     size_t j = 0;
     if (!src || !out || out_cap < 3)
@@ -30,6 +31,7 @@ int json_escape_string(const char *src, char *out, size_t out_cap) {
     return (int)j;
 }
 
+/* Добавляет сырую подстроку в буфер-конструктор JSON с контролем переполнения. */
 static int append_raw(char *buf, size_t cap, size_t *len, const char *s) {
     size_t L = strlen(s);
     if (*len + L >= cap)
@@ -40,6 +42,7 @@ static int append_raw(char *buf, size_t cap, size_t *len, const char *s) {
     return 0;
 }
 
+/* Добавляет в JSON-объект пару "key":"value" с экранированием значения. */
 int json_append_kv_str(char *buf, size_t cap, size_t *len, const char *key, const char *value) {
     char esc[4096];
     if (!value)
@@ -55,6 +58,7 @@ int json_append_kv_str(char *buf, size_t cap, size_t *len, const char *key, cons
     return append_raw(buf, cap, len, tmp);
 }
 
+/* Добавляет в JSON-объект пару "key":number. */
 int json_append_kv_int(char *buf, size_t cap, size_t *len, const char *key, long long value) {
     char tmp[128];
     snprintf(tmp, sizeof tmp, "\"%s\":%lld", key, value);
@@ -65,6 +69,7 @@ int json_append_kv_int(char *buf, size_t cap, size_t *len, const char *key, long
     return append_raw(buf, cap, len, tmp);
 }
 
+/* Добавляет в JSON-объект пару "key":true/false. */
 int json_append_kv_bool(char *buf, size_t cap, size_t *len, const char *key, int truth) {
     char tmp[128];
     snprintf(tmp, sizeof tmp, "\"%s\":%s", key, truth ? "true" : "false");
@@ -75,12 +80,14 @@ int json_append_kv_bool(char *buf, size_t cap, size_t *len, const char *key, int
     return append_raw(buf, cap, len, tmp);
 }
 
+/* Пропускает пробельные символы при разборе JSON-строки. */
 static const char *skip_ws(const char *p) {
     while (*p && isspace((unsigned char)*p))
         p++;
     return p;
 }
 
+/* Ищет ключ верхнего уровня и возвращает указатель на начало его значения. */
 static const char *find_key(const char *json, const char *key) {
     char pattern[128];
     snprintf(pattern, sizeof pattern, "\"%s\"", key);
@@ -95,6 +102,7 @@ static const char *find_key(const char *json, const char *key) {
     return skip_ws(p);
 }
 
+/* Извлекает строковое значение по ключу в плоском JSON-объекте. */
 int json_get_str(const char *json, const char *key, char *out, size_t outsz) {
     const char *p = find_key(json, key);
     if (!p || *p != '"')
@@ -124,6 +132,7 @@ int json_get_str(const char *json, const char *key, char *out, size_t outsz) {
     return -1;
 }
 
+/* Извлекает целое значение по ключу (поддерживает и "123", и 123). */
 int json_get_int(const char *json, const char *key, int *out) {
     const char *p = find_key(json, key);
     if (!p)
@@ -140,6 +149,7 @@ int json_get_int(const char *json, const char *key, int *out) {
     return sscanf(p, "%d", out) == 1 ? 0 : -1;
 }
 
+/* Разбирает массив целых чисел формата [1,2,3]. */
 static int parse_int_array(const char *p, int *vals, int max_n, int *n_out) {
     if (*p != '[')
         return -1;
@@ -179,6 +189,7 @@ static int parse_int_array(const char *p, int *vals, int max_n, int *n_out) {
     }
 }
 
+/* Извлекает две параллельные массивные пары question_ids/answer_ids одинаковой длины. */
 int json_get_int_pairs(const char *json,
                        const char *key_q,
                        const char *key_a,

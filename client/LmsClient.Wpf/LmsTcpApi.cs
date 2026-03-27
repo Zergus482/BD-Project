@@ -13,6 +13,7 @@ internal static class LmsTcpApi
         WriteIndented = false
     };
 
+    // Универсальная отправка одного JSON-запроса и чтение одной JSON-строки ответа.
     internal static async Task<string> SendAsync(string host, int port, string jsonLine, CancellationToken ct = default)
     {
         using var client = new TcpClient();
