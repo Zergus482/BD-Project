@@ -1,103 +1,302 @@
 <Window x:Class="LmsClient.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="LMS Student Client"
-        Height="700" Width="980"
+        Title="LMS — клиент"
+        Height="760" Width="1000"
+        MinHeight="640" MinWidth="880"
         WindowStartupLocation="CenterScreen">
-    <Grid Margin="12">
+    <Window.Resources>
+        <Style x:Key="MenuTile" TargetType="Button">
+            <Setter Property="Width" Value="220"/>
+            <Setter Property="Height" Value="100"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#E8EEF5"/>
+            <Setter Property="BorderBrush" Value="#B8C5D6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <GroupBox Header="Подключение">
-            <StackPanel Orientation="Horizontal" Margin="8">
-                <TextBlock Text="Host:" VerticalAlignment="Center"/>
-                <TextBox x:Name="TxtHost" Width="220" Margin="8,0,12,0" Text="povt-cluster.tstu.tver.ru"/>
-                <TextBlock Text="Port:" VerticalAlignment="Center"/>
-                <TextBox x:Name="TxtPort" Width="80" Margin="8,0,12,0" Text="8765"/>
-                <TextBlock x:Name="TxtSession" VerticalAlignment="Center" Text="Не выполнен вход"/>
-                <Button x:Name="BtnLogout" Content="Выйти" Margin="12,0,0,0" Click="BtnLogout_Click" IsEnabled="False"/>
+        <!-- Подключение: по умолчанию localhost = локальный порт SSH-туннеля к lms-server на povt-dev1 -->
+        <Border Grid.Row="0" Background="#ECEFF4" Padding="10,8" BorderBrush="#CCC" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Сервер:" VerticalAlignment="Center"/>
+                    <TextBox x:Name="TxtHost" Width="200" Margin="8,0,12,0"
+                             Text="127.0.0.1"
+                             ToolTip="При работе через SSH-туннель оставьте 127.0.0.1. Без туннеля укажите IP машины с ./lms-server (напр. 192.168.77.249)."/>
+                    <TextBlock Text="Порт:" VerticalAlignment="Center"/>
+                    <TextBox x:Name="TxtPort" Width="72" Margin="8,0,12,0" Text="8766"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="SSH:" VerticalAlignment="Center"/>
+                    <TextBlock Text="user" VerticalAlignment="Center" Margin="8,0,4,0" FontSize="11" Foreground="#666"/>
+                    <TextBox x:Name="TxtSshUser" Width="56" Margin="0,0,8,0" Text="p24"/>
+                    <TextBlock Text="host" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="11" Foreground="#666"/>
+                    <TextBox x:Name="TxtSshHost" Width="200" Margin="0,0,8,0" Text="povt-cluster.tstu.tver.ru"/>
+                    <TextBlock Text="ssh" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="11" Foreground="#666"/>
+                    <TextBox x:Name="TxtSshPort" Width="48" Margin="0,0,8,0" Text="22122"
+                             ToolTip="Порт SSH (как в ssh -p …)."/>
+                    <TextBlock Text="пароль" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="11" Foreground="#666"/>
+                    <PasswordBox x:Name="TxtSshPassword" Width="100" Margin="0,0,8,0"
+                                 ToolTip="Не сохраняется в файлах проекта. Можно оставить пустым, если настроен ключ id_ed25519/id_rsa без пароля."/>
+                    <Button x:Name="BtnSshTunnel" Content="Подключиться" Padding="12,4" Click="BtnSshTunnel_Click"
+                            ToolTip="Встроенный туннель: локальный порт из поля «Порт» к адресу LMS на стороне сервера."/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="LMS на сервере (куда проброс):" VerticalAlignment="Center" FontSize="11" Foreground="#666"/>
+                    <TextBox x:Name="TxtSshRemoteBind" Width="120" Margin="8,0,0,0" Text="127.0.0.1"
+                             ToolTip="Если после SSH вы на той же машине, что и ./lms-server — 127.0.0.1. Если LMS на другой ВМ в сети — её IP (напр. 192.168.77.249)."/>
+                </StackPanel>
+                <TextBlock Margin="0,6,0,0" FontSize="11" Foreground="#555" TextWrapping="Wrap"
+                           Text="«Подключиться» поднимает туннель внутри приложения (SSH.NET). Повторное нажатие — отключить. Пароль только в памяти до закрытия окна."/>
             </StackPanel>
-        </GroupBox>
+        </Border>
 
-        <Grid Grid.Row="1" Margin="0,10,0,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <GroupBox Header="Регистрация / вход" Margin="0,0,6,0">
-                <StackPanel Margin="8">
-                    <TextBlock Text="Name"/>
-                    <TextBox x:Name="TxtRegName"/>
-                    <TextBlock Text="Email"/>
-                    <TextBox x:Name="TxtRegEmail"/>
-                    <TextBlock Text="Password"/>
-                    <PasswordBox x:Name="TxtRegPassword"/>
-                    <TextBlock Text="Role"/>
-                    <ComboBox x:Name="CmbRole" SelectedIndex="0">
-                        <ComboBoxItem Content="student"/>
-                        <ComboBoxItem Content="teacher"/>
-                        <ComboBoxItem Content="admin"/>
-                    </ComboBox>
-                    <Button Content="Register" Margin="0,8,0,0" Click="BtnRegister_Click"/>
-
-                    <Separator Margin="0,10,0,10"/>
-                    <TextBlock Text="Login email"/>
-                    <TextBox x:Name="TxtLoginEmail"/>
-                    <TextBlock Text="Login password"/>
-                    <PasswordBox x:Name="TxtLoginPassword"/>
-                    <Button Content="Login" Margin="0,8,0,0" Click="BtnLogin_Click"/>
-                </StackPanel>
-            </GroupBox>
-
-            <GroupBox Grid.Column="1" Header="Действия LMS" Margin="6,0,0,0">
-                <StackPanel Margin="8">
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="List courses" Click="BtnListCourses_Click"/>
-                        <TextBlock Text="Course ID:" VerticalAlignment="Center" Margin="12,0,6,0"/>
-                        <TextBox x:Name="TxtCourseId" Width="80"/>
-                        <Button Content="Enroll" Margin="8,0,0,0" Click="BtnEnroll_Click"/>
+        <Grid Grid.Row="1">
+        <!-- Экран входа / регистрации (пока не авторизовались) -->
+        <Grid x:Name="PanelAuth" Background="#F5F7FA">
+            <TabControl Margin="24" MaxWidth="520" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TabItem Header="Вход">
+                    <StackPanel Margin="16">
+                        <TextBlock Text="Email" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtLoginEmail"/>
+                        <TextBlock Text="Пароль" Margin="0,12,0,4"/>
+                        <PasswordBox x:Name="TxtLoginPassword"/>
+                        <Button Content="Войти" Margin="0,20,0,0" Padding="12,8" Click="BtnLogin_Click" IsDefault="True"/>
                     </StackPanel>
-
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Content="List lessons by course" Click="BtnListLessons_Click"/>
+                </TabItem>
+                <TabItem Header="Регистрация">
+                    <StackPanel Margin="16">
+                        <TextBlock Text="Имя" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtRegName"/>
+                        <TextBlock Text="Email" Margin="0,8,0,4"/>
+                        <TextBox x:Name="TxtRegEmail"/>
+                        <TextBlock Text="Пароль" Margin="0,8,0,4"/>
+                        <PasswordBox x:Name="TxtRegPassword"/>
+                        <TextBlock Text="Роль" Margin="0,8,0,4"/>
+                        <ComboBox x:Name="CmbRole" SelectedIndex="0">
+                            <ComboBoxItem Content="student"/>
+                            <ComboBoxItem Content="teacher"/>
+                            <ComboBoxItem Content="admin"/>
+                        </ComboBox>
+                        <Button Content="Зарегистрироваться" Margin="0,16,0,0" Padding="12,8" Click="BtnRegister_Click"/>
                     </StackPanel>
-
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Content="List assignments" Click="BtnListAssignments_Click"/>
-                        <TextBlock Text="Assignment ID:" VerticalAlignment="Center" Margin="12,0,6,0"/>
-                        <TextBox x:Name="TxtAssignmentId" Width="90"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                        <TextBlock Text="File URL:" VerticalAlignment="Center"/>
-                        <TextBox x:Name="TxtFileUrl" Width="280" Margin="8,0,0,0"/>
-                        <Button Content="Submit assignment" Margin="8,0,0,0" Click="BtnSubmitAssignment_Click"/>
-                    </StackPanel>
-
-                    <Separator Margin="0,10,0,10"/>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Quiz ID:" VerticalAlignment="Center"/>
-                        <TextBox x:Name="TxtQuizId" Width="80" Margin="8,0,0,0"/>
-                        <Button Content="Load quiz" Margin="8,0,0,0" Click="BtnLoadQuiz_Click"/>
-                    </StackPanel>
-                    <TextBlock Margin="0,8,0,0" Text="Ответы в формате: questionId:answerId,questionId:answerId"/>
-                    <TextBox x:Name="TxtQuizAnswers" Margin="0,4,0,0"/>
-                    <Button Content="Submit quiz answers" Margin="0,8,0,0" Click="BtnSubmitQuiz_Click"/>
-                </StackPanel>
-            </GroupBox>
+                </TabItem>
+            </TabControl>
         </Grid>
 
-        <GroupBox Grid.Row="2" Header="Ответы сервера / лог">
-            <TextBox x:Name="TxtLog"
-                     Margin="8"
-                     IsReadOnly="True"
-                     AcceptsReturn="True"
-                     TextWrapping="Wrap"
-                     VerticalScrollBarVisibility="Auto"
-                     FontFamily="Consolas"/>
-        </GroupBox>
+        <!-- Главное меню после входа -->
+        <Grid x:Name="PanelMain" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Margin="12,12,12,0" Padding="10,8" Background="#F9F9F9" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="TxtWelcome" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,16,0"/>
+                        <Button x:Name="BtnLogout" Content="Выйти" Padding="12,6" Click="BtnLogout_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtRoleMatrix" Margin="0,8,0,0" FontSize="12" Foreground="#444" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="12,12,12,0">
+                <TextBlock Text="Меню по ролям и таблицам БД" FontSize="14" Margin="4,0,0,8"/>
+                <WrapPanel>
+                    <Button x:Name="BtnTileStudentDb" Style="{StaticResource MenuTile}" Content="Мои таблицы БД" Click="BtnTileStudentDb_Click"/>
+                    <Button x:Name="BtnTileCourses" Style="{StaticResource MenuTile}" Content="Курсы: каталог" Click="BtnTileCourses_Click"/>
+                    <Button x:Name="BtnTileStudy" Style="{StaticResource MenuTile}" Content="Учёба: уроки, ДЗ, тесты" Click="BtnTileStudy_Click"/>
+                    <Button x:Name="BtnTileTeacher" Style="{StaticResource MenuTile}" Content="Преподаватель: курсы" Click="BtnTileTeacher_Click" Visibility="Collapsed"/>
+                    <Button x:Name="BtnTileTeacherDb" Style="{StaticResource MenuTile}" Content="Преподаватель: БД" Click="BtnTileTeacherDb_Click" Visibility="Collapsed"/>
+                    <Button x:Name="BtnTileAdmin" Style="{StaticResource MenuTile}" Content="Администратор" Click="BtnTileAdmin_Click" Visibility="Collapsed"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <Grid Grid.Row="2" Margin="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Разделы (показываем по одному) -->
+                <Border Grid.Column="0" BorderBrush="#CCC" BorderThickness="1" Padding="12" Background="White">
+                    <Grid>
+                        <!-- Студент: каталог и запись -->
+                        <StackPanel x:Name="PanelStudentCourses" Visibility="Collapsed">
+                            <TextBlock Text="Каталог курсов" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <Button Content="Обновить список курсов" HorizontalAlignment="Left" Padding="10,6" Click="BtnListCourses_Click"/>
+                            <TextBlock Text="ID курса для записи" Margin="0,16,0,4"/>
+                            <TextBox x:Name="TxtCourseId" Width="120" HorizontalAlignment="Left"/>
+                            <Button Content="Записаться на курс" Margin="0,8,0,0" HorizontalAlignment="Left" Padding="10,6" Click="BtnEnroll_Click"/>
+                        </StackPanel>
+
+                        <!-- Студент: учёба -->
+                        <StackPanel x:Name="PanelStudentStudy" Visibility="Collapsed">
+                            <TextBlock Text="Уроки, задания и тесты" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <TextBlock Text="ID курса"/>
+                            <TextBox x:Name="TxtStudyCourseId" Width="120" HorizontalAlignment="Left" Margin="0,4,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Список уроков" Padding="10,6" Click="BtnListLessons_Click"/>
+                                <Button Content="Список заданий" Padding="10,6" Margin="8,0,0,0" Click="BtnListAssignments_Click"/>
+                            </StackPanel>
+                            <Separator Margin="0,16,0,16"/>
+                            <TextBlock Text="Сдать задание" FontWeight="Bold"/>
+                            <TextBlock Text="ID задания" Margin="0,8,0,4"/>
+                            <TextBox x:Name="TxtAssignmentId" Width="120" HorizontalAlignment="Left"/>
+                            <TextBlock Text="URL файла" Margin="0,8,0,4"/>
+                            <TextBox x:Name="TxtFileUrl" Width="400" HorizontalAlignment="Left"/>
+                            <Button Content="Отправить" Margin="0,8,0,0" HorizontalAlignment="Left" Padding="10,6" Click="BtnSubmitAssignment_Click"/>
+                            <Separator Margin="0,16,0,16"/>
+                            <TextBlock Text="Тест" FontWeight="Bold"/>
+                            <TextBlock Text="ID теста" Margin="0,8,0,4"/>
+                            <TextBox x:Name="TxtQuizId" Width="120" HorizontalAlignment="Left"/>
+                            <Button Content="Загрузить тест" Margin="0,8,0,0" HorizontalAlignment="Left" Padding="10,6" Click="BtnLoadQuiz_Click"/>
+                            <TextBlock Text="Ответы: questionId:answerId, ..." Margin="0,12,0,4"/>
+                            <TextBox x:Name="TxtQuizAnswers" AcceptsReturn="True" Height="60" TextWrapping="Wrap"/>
+                            <Button Content="Отправить ответы" Margin="0,8,0,0" HorizontalAlignment="Left" Padding="10,6" Click="BtnSubmitQuiz_Click"/>
+                        </StackPanel>
+
+                        <!-- Студент (и общий доступ): сущности БД, доступные себе -->
+                        <ScrollViewer x:Name="PanelStudentDatabase" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Студент: взаимодействие с таблицами (только свои данные)" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12" Foreground="#555" FontSize="12"
+                                           Text="roles, categories, course_categories — справочники (чтение). users — через свой профиль. courses + enrollments — каталог и запись. modules, lessons, materials — просмотр. progress, certificates — свои строки. assignments, submissions, grades, quizzes, questions, answers, user_answers — раздел «Учёба». comments — чтение и добавление."/>
+                                <TextBlock Text="Справочники" FontWeight="Bold"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,8">
+                                    <Button Content="roles" Padding="8,4" Margin="0,0,8,0" Click="BtnListRoles_Click"/>
+                                    <Button Content="categories" Padding="8,4" Margin="0,0,8,0" Click="BtnListCategories_Click"/>
+                                    <Button Content="course_categories" Padding="8,4" Click="BtnListCourseCategories_Click"/>
+                                </StackPanel>
+                                <TextBlock Text="profiles + мои enrollments" FontWeight="Bold"/>
+                                <Button Content="Мои записи (enrollments)" HorizontalAlignment="Left" Padding="10,6" Margin="0,6,0,8" Click="BtnListMyEnrollmentsDb_Click"/>
+                                <Button Content="Загрузить профиль (profiles)" HorizontalAlignment="Left" Padding="10,6" Click="BtnGetProfile_Click"/>
+                                <TextBlock Text="bio" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtProfileBio" Width="480" HorizontalAlignment="Left"/>
+                                <TextBlock Text="birth_date YYYY-MM-DD (пусто = не менять)" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtProfileBirthDate" Width="160" HorizontalAlignment="Left"/>
+                                <Button Content="Сохранить профиль" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,12" Click="BtnSaveProfile_Click"/>
+                                <TextBlock Text="modules / materials" FontWeight="Bold"/>
+                                <TextBlock Text="ID курса → modules" Margin="0,6,0,4"/>
+                                <TextBox x:Name="TxtDbCourseId" Width="100" HorizontalAlignment="Left"/>
+                                <Button Content="Список модулей" HorizontalAlignment="Left" Padding="10,6" Margin="0,6,0,8" Click="BtnListModules_Click"/>
+                                <TextBlock Text="ID урока → materials" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtDbLessonId" Width="100" HorizontalAlignment="Left"/>
+                                <Button Content="Материалы урока" HorizontalAlignment="Left" Padding="10,6" Margin="0,6,0,12" Click="BtnListMaterials_Click"/>
+                                <TextBlock Text="progress / certificates" FontWeight="Bold"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,12">
+                                    <Button Content="Мой прогресс" Padding="10,6" Margin="0,0,8,0" Click="BtnListMyProgress_Click"/>
+                                    <Button Content="Мои сертификаты" Padding="10,6" Click="BtnListMyCertificates_Click"/>
+                                </StackPanel>
+                                <TextBlock Text="comments" FontWeight="Bold"/>
+                                <TextBlock Text="ID урока" Margin="0,6,0,4"/>
+                                <TextBox x:Name="TxtCommentLessonId" Width="100" HorizontalAlignment="Left"/>
+                                <Button Content="Список комментариев" HorizontalAlignment="Left" Padding="10,6" Margin="0,6,0,8" Click="BtnListComments_Click"/>
+                                <TextBlock Text="Текст нового комментария" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtCommentText" Width="480" Height="50" TextWrapping="Wrap" AcceptsReturn="True" HorizontalAlignment="Left"/>
+                                <Button Content="Добавить комментарий" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,0" Click="BtnAddComment_Click"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Преподаватель -->
+                        <ScrollViewer x:Name="PanelTeacherDatabase" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Преподаватель: таблицы по своим курсам" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#555" FontSize="12" Margin="0,0,0,12"
+                                           Text="enrollments — студенты на вашем курсе. submissions + grades — сдачи и выставление оценки. quizzes — список тестов курса (вопросы/ответы редактируются в БД напрямую)."/>
+                                <TextBlock Text="Записи на курс (enrollments)" FontWeight="Bold"/>
+                                <TextBlock Text="ID курса" Margin="0,6,0,4"/>
+                                <TextBox x:Name="TxtTeacherCourseForEnroll" Width="120" HorizontalAlignment="Left"/>
+                                <Button Content="Список записей" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,12" Click="BtnTeacherEnrollments_Click"/>
+                                <TextBlock Text="Тесты курса (quizzes)" FontWeight="Bold"/>
+                                <TextBox x:Name="TxtTeacherCourseForQuiz" Width="120" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+                                <Button Content="Список тестов" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,12" Click="BtnTeacherQuizzes_Click"/>
+                                <TextBlock Text="Сдачи по заданию (submissions)" FontWeight="Bold"/>
+                                <TextBlock Text="ID задания (assignment)" Margin="0,6,0,4"/>
+                                <TextBox x:Name="TxtTeacherAssignmentId" Width="120" HorizontalAlignment="Left"/>
+                                <Button Content="Показать сдачи" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,12" Click="BtnTeacherSubmissions_Click"/>
+                                <TextBlock Text="Оценка (grades)" FontWeight="Bold"/>
+                                <TextBlock Text="ID сдачи (submission)" Margin="0,6,0,4"/>
+                                <TextBox x:Name="TxtGradeSubmissionId" Width="120" HorizontalAlignment="Left"/>
+                                <TextBlock Text="Балл" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtGradeScore" Width="100" HorizontalAlignment="Left"/>
+                                <TextBlock Text="feedback" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtGradeFeedback" Width="400" Height="60" TextWrapping="Wrap" AcceptsReturn="True" HorizontalAlignment="Left"/>
+                                <Button Content="Сохранить оценку" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,0" Click="BtnTeacherGrade_Click"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Администратор -->
+                        <ScrollViewer x:Name="PanelAdmin" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Администратор: глобальный обзор" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#555" FontSize="12" Margin="0,0,0,12"
+                                           Text="users — все учётные записи. table_counts — число строк во всех 20 таблицах. certificates — выдача записи студенту по курсу. Остальные операции — через разделы студента и преподавателя."/>
+                                <Button Content="Список пользователей (users + roles)" HorizontalAlignment="Left" Padding="10,6" Click="BtnAdminUsers_Click"/>
+                                <Button Content="Сводка по таблицам (counts)" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,12" Click="BtnAdminCounts_Click"/>
+                                <TextBlock Text="Выдать сертификат (certificates)" FontWeight="Bold"/>
+                                <TextBlock Text="ID студента" Margin="0,6,0,4"/>
+                                <TextBox x:Name="TxtCertStudentId" Width="120" HorizontalAlignment="Left"/>
+                                <TextBlock Text="ID курса" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtCertCourseId" Width="120" HorizontalAlignment="Left"/>
+                                <Button Content="Выдать" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,0" Click="BtnAdminCert_Click"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <ScrollViewer x:Name="PanelTeacher" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Мои курсы" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <Button Content="Загрузить мои курсы" HorizontalAlignment="Left" Padding="10,6" Click="BtnLoadMyCourses_Click"/>
+                                <DataGrid x:Name="GridTeacherCourses" Margin="0,12,0,12" Height="180"
+                                          AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="GridTeacherCourses_OnSelectionChanged">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock Text="Новый курс" FontWeight="Bold"/>
+                                <TextBlock Text="Название" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtNewCourseTitle"/>
+                                <TextBlock Text="Описание" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtNewCourseDesc" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                                <Button Content="Создать курс" Margin="0,8,0,0" HorizontalAlignment="Left" Padding="10,6" Click="BtnCreateCourse_Click"/>
+                                <Separator Margin="0,16,0,16"/>
+                                <TextBlock Text="Редактировать курс" FontWeight="Bold"/>
+                                <TextBlock Text="ID курса" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtEditCourseId" Width="120" HorizontalAlignment="Left"/>
+                                <TextBlock Text="Название" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtEditCourseTitle"/>
+                                <TextBlock Text="Описание" Margin="0,8,0,4"/>
+                                <TextBox x:Name="TxtEditCourseDesc" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                                <Button Content="Сохранить изменения" Margin="0,8,0,0" HorizontalAlignment="Left" Padding="10,6" Click="BtnUpdateCourse_Click"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <GroupBox Grid.Column="1" Header="Ответ сервера" Margin="12,0,0,0">
+                    <TextBox x:Name="TxtLog"
+                             Margin="8"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="11"/>
+                </GroupBox>
+            </Grid>
+        </Grid>
+        </Grid>
     </Grid>
 </Window>

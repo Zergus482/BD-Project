@@ -22,9 +22,15 @@ endif
 
 OBJS := json_utils.o db.o handlers.o server.o
 
-.PHONY: all clean
+.PHONY: all clean single
 
 all: lms_server
+
+# Один файл — без pthread (обработка клиентов по очереди)
+single: lms_server_single
+
+lms_server_single: lms_server_single.c
+	$(CC) $(CFLAGS) -o $@ $< $(PG_LIB) -lpq $(if $(filter Windows_NT,$(OS)),-lws2_32,)
 
 lms_server: $(OBJS)
 	$(CC) -o $@ $(OBJS) $(LDFLAGS)
@@ -33,4 +39,4 @@ lms_server: $(OBJS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS) lms_server lms_server.exe
+	rm -f $(OBJS) lms_server lms_server.exe lms_server_single lms_server_single.exe

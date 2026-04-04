@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LmsClient.Wpf")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f237368d260c74b7c41f1e3f0cd2d2a98ec42b78")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93b146c9cafe6ca2762ee9ce9fd62c788a245ce7")]
 [assembly: System.Reflection.AssemblyProductAttribute("LmsClient.Wpf")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LmsClient.Wpf")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

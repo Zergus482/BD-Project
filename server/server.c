@@ -113,11 +113,24 @@ static void *client_thread(void *arg) {
 
 static volatile sig_atomic_t stop_flag = 0;
 
-/* Обработчик Ctrl+C: выставляет флаг завершения серверного цикла. */
-static void on_sigint(int sig) {
+static void on_shutdown_signal(int sig) {
     (void)sig;
     stop_flag = 1;
 }
+
+#ifndef _WIN32
+/* Без SA_RESTART accept прерывается сигналом — иначе после Ctrl+C процесс ждёт нового клиента. */
+static void setup_signals(void) {
+    struct sigaction sa;
+    memset(&sa, 0, sizeof sa);
+    sa.sa_handler = on_shutdown_signal;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    (void)sigaction(SIGINT, &sa, NULL);
+    (void)sigaction(SIGTERM, &sa, NULL);
+    signal(SIGPIPE, SIG_IGN);
+}
+#endif
 
 int main(int argc, char **argv) {
     int port = DEFAULT_PORT;
@@ -138,9 +151,10 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    signal(SIGINT, on_sigint);
-#ifndef _WIN32
-    signal(SIGPIPE, SIG_IGN);
+#ifdef _WIN32
+    signal(SIGINT, on_shutdown_signal);
+#else
+    setup_signals();
 #endif
 
     socket_t srv = socket(AF_INET, SOCK_STREAM, 0);
@@ -173,6 +187,8 @@ int main(int argc, char **argv) {
     }
 
     printf("LMS server listening on TCP %d (LMS_PGCONN or argv[2] for DB)\n", port);
+    fprintf(stderr, "Остановка: Ctrl+C или kill -TERM <pid>. Уже запущенные потоки клиентов доработают запрос.\n");
+    fflush(stderr);
 
     while (!stop_flag) {
         struct sockaddr_in cli;
@@ -181,6 +197,10 @@ int main(int argc, char **argv) {
         if (cfd == INVALID_SOCKET) {
             if (stop_flag)
                 break;
+#ifndef _WIN32
+            if (errno == EINTR)
+                continue;
+#endif
             continue;
         }
 
@@ -200,10 +220,14 @@ int main(int argc, char **argv) {
         pthread_detach(th);
     }
 
+    fprintf(stderr, "LMS: останавливаюсь, порт %d и БД закрываются...\n", port);
+    fflush(stderr);
     CLOSESOCK(srv);
     db_shutdown();
 #ifdef _WIN32
     WSACleanup();
 #endif
+    fprintf(stderr, "LMS: выход (новые подключения не принимаются; отсоединённые потоки могут ещё кратко работать).\n");
+    fflush(stderr);
     return 0;
 }

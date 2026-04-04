@@ -39,3 +39,10 @@ C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.
 C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.pdb
 C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.genruntimeconfig.cache
 C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\ref\LmsClient.Wpf.dll
+A:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.sourcelink.json
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.csproj.AssemblyReference.cache
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\BouncyCastle.Cryptography.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\Renci.SshNet.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClien.A44F6D4A.Up2Date

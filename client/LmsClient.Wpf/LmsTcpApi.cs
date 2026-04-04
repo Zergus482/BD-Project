@@ -18,9 +18,11 @@ internal static class LmsTcpApi
     {
         using var client = new TcpClient();
         await client.ConnectAsync(host, port, ct).ConfigureAwait(false);
+        client.NoDelay = true;
         await using var stream = client.GetStream();
         var bytes = Encoding.UTF8.GetBytes(jsonLine + "\n");
         await stream.WriteAsync(bytes, ct).ConfigureAwait(false);
+        await stream.FlushAsync(ct).ConfigureAwait(false);
 
         using var reader = new StreamReader(stream, Encoding.UTF8, leaveOpen: false);
         var line = await reader.ReadLineAsync(ct).ConfigureAwait(false);

@@ -185,6 +185,118 @@ int db_list_courses(char *json_out, size_t cap) {
     return 0;
 }
 
+/* Возвращает JSON-массив курсов конкретного преподавателя. */
+int db_list_teacher_courses(int teacher_id, char *json_out, size_t cap) {
+    if (!g_conn)
+        return -1;
+    char tid[32];
+    snprintf(tid, sizeof tid, "%d", teacher_id);
+    const char *sql =
+        "SELECT c.id, c.title, c.description, u.name AS teacher "
+        "FROM courses c JOIN users u ON u.id = c.teacher_id "
+        "WHERE c.teacher_id = $1::int ORDER BY c.id";
+    const char *vals[1] = {tid};
+    int lens[1] = {(int)strlen(tid)};
+    int fmts[1] = {0};
+    PGresult *res = PQexecParams(g_conn, sql, 1, NULL, vals, lens, fmts, 0);
+    if (PQresultStatus(res) != PGRES_TUPLES_OK) {
+        set_err(PQresultErrorMessage(res));
+        PQclear(res);
+        return -1;
+    }
+    size_t len = 0;
+    json_out[0] = '\0';
+    if (cap < 4) {
+        PQclear(res);
+        return -1;
+    }
+    json_out[len++] = '[';
+    json_out[len] = '\0';
+    int rows = PQntuples(res);
+    for (int i = 0; i < rows; i++) {
+        char piece[8192];
+        const char *id = PQgetvalue(res, i, 0);
+        const char *title = PQgetvalue(res, i, 1);
+        const char *desc = PQgetvalue(res, i, 2);
+        const char *teacher = PQgetvalue(res, i, 3);
+        char jt[2048], jd[4096], jtr[512];
+        json_escape_string(title, jt, sizeof jt);
+        json_escape_string(desc, jd, sizeof jd);
+        json_escape_string(teacher, jtr, sizeof jtr);
+        snprintf(piece,
+                 sizeof piece,
+                 "%s{\"id\":%s,\"title\":%s,\"description\":%s,\"teacher\":%s}",
+                 (i > 0 ? "," : ""),
+                 id,
+                 jt,
+                 jd,
+                 jtr);
+        if (len + strlen(piece) + 2 >= cap) {
+            PQclear(res);
+            return -1;
+        }
+        memcpy(json_out + len, piece, strlen(piece));
+        len += strlen(piece);
+        json_out[len] = '\0';
+    }
+    json_out[len++] = ']';
+    json_out[len] = '\0';
+    PQclear(res);
+    g_err[0] = '\0';
+    return 0;
+}
+
+/* Добавляет курс, если user_id — teacher или admin. */
+int db_create_course(int user_id, const char *title, const char *description, int *out_course_id) {
+    if (!g_conn || !title || !description || !out_course_id)
+        return -1;
+    char uid[32];
+    snprintf(uid, sizeof uid, "%d", user_id);
+    const char *sql =
+        "INSERT INTO courses (title, description, teacher_id) "
+        "SELECT $1, $2, $3::int "
+        "WHERE EXISTS (SELECT 1 FROM users u JOIN roles r ON r.id = u.role_id "
+        "              WHERE u.id = $3::int AND (r.name = 'teacher' OR r.name = 'admin')) "
+        "RETURNING id";
+    const char *vals[3] = {title, description, uid};
+    int lens[3] = {(int)strlen(title), (int)strlen(description), (int)strlen(uid)};
+    int fmts[3] = {0, 0, 0};
+    PGresult *res = PQexecParams(g_conn, sql, 3, NULL, vals, lens, fmts, 0);
+    if (PQresultStatus(res) != PGRES_TUPLES_OK || PQntuples(res) < 1) {
+        set_err("only teacher/admin can create course or invalid user");
+        PQclear(res);
+        return -1;
+    }
+    *out_course_id = atoi(PQgetvalue(res, 0, 0));
+    PQclear(res);
+    g_err[0] = '\0';
+    return 0;
+}
+
+/* Обновляет название и описание курса только для владельца (teacher_id). */
+int db_update_course(int user_id, int course_id, const char *title, const char *description) {
+    if (!g_conn || !title || !description)
+        return -1;
+    char uid[32], cid[32];
+    snprintf(uid, sizeof uid, "%d", user_id);
+    snprintf(cid, sizeof cid, "%d", course_id);
+    const char *sql =
+        "UPDATE courses SET title = $1, description = $2 "
+        "WHERE id = $3::int AND teacher_id = $4::int RETURNING id";
+    const char *vals[4] = {title, description, cid, uid};
+    int lens[4] = {(int)strlen(title), (int)strlen(description), (int)strlen(cid), (int)strlen(uid)};
+    int fmts[4] = {0, 0, 0, 0};
+    PGresult *res = PQexecParams(g_conn, sql, 4, NULL, vals, lens, fmts, 0);
+    if (PQresultStatus(res) != PGRES_TUPLES_OK || PQntuples(res) < 1) {
+        set_err("course not found or not your course");
+        PQclear(res);
+        return -1;
+    }
+    PQclear(res);
+    g_err[0] = '\0';
+    return 0;
+}
+
 /* Записывает пользователя на курс (повторная запись игнорируется). */
 int db_enroll(int user_id, int course_id) {
     if (!g_conn)

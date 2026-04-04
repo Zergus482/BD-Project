@@ -91,6 +91,62 @@ void handle_request(const char *json_line, char *response, size_t response_cap) 
         return;
     }
 
+    if (strcmp(action, "list_teacher_courses") == 0) {
+        int user_id = 0;
+        if (json_get_int(json_line, "user_id", &user_id) < 0) {
+            respond_err(response, response_cap, "user_id required");
+            return;
+        }
+        static char tc_json[262144];
+        if (db_list_teacher_courses(user_id, tc_json, sizeof tc_json) < 0) {
+            respond_err(response, response_cap, db_last_error());
+            return;
+        }
+        snprintf(response,
+                 response_cap,
+                 "{\"ok\":true,\"courses\":%s}",
+                 tc_json);
+        return;
+    }
+
+    if (strcmp(action, "create_course") == 0) {
+        int user_id = 0;
+        char title[512], description[4096];
+        if (json_get_int(json_line, "user_id", &user_id) < 0 ||
+            json_get_str(json_line, "title", title, sizeof title) < 0 ||
+            json_get_str(json_line, "description", description, sizeof description) < 0) {
+            respond_err(response, response_cap, "user_id, title, description required");
+            return;
+        }
+        int new_id = 0;
+        if (db_create_course(user_id, title, description, &new_id) < 0) {
+            respond_err(response, response_cap, db_last_error());
+            return;
+        }
+        char extra[64];
+        snprintf(extra, sizeof extra, "\"course_id\":%d", new_id);
+        respond_ok(response, response_cap, extra);
+        return;
+    }
+
+    if (strcmp(action, "update_course") == 0) {
+        int user_id = 0, course_id = 0;
+        char title[512], description[4096];
+        if (json_get_int(json_line, "user_id", &user_id) < 0 ||
+            json_get_int(json_line, "course_id", &course_id) < 0 ||
+            json_get_str(json_line, "title", title, sizeof title) < 0 ||
+            json_get_str(json_line, "description", description, sizeof description) < 0) {
+            respond_err(response, response_cap, "user_id, course_id, title, description required");
+            return;
+        }
+        if (db_update_course(user_id, course_id, title, description) < 0) {
+            respond_err(response, response_cap, db_last_error());
+            return;
+        }
+        respond_ok(response, response_cap, NULL);
+        return;
+    }
+
     if (strcmp(action, "enroll") == 0) {
         int user_id = 0, course_id = 0;
         if (json_get_int(json_line, "user_id", &user_id) < 0 ||

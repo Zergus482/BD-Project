@@ -18,3 +18,4 @@ a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Release\ne
 a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Release\net8.0-windows\LmsClient.Wpf.pdb
 a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Release\net8.0-windows\LmsClient.Wpf.genruntimeconfig.cache
 a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Release\net8.0-windows\ref\LmsClient.Wpf.dll
+a:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Release\net8.0-windows\LmsClient.Wpf.sourcelink.json

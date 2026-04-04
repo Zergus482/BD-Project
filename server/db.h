@@ -24,6 +24,15 @@ int db_login(const char *email,
 
 int db_list_courses(char *json_out, size_t cap);
 
+/* Курсы, где пользователь указан как teacher_id (для кабинета преподавателя). */
+int db_list_teacher_courses(int teacher_id, char *json_out, size_t cap);
+
+/* Создать курс (только роль teacher или admin; teacher_id = user_id). */
+int db_create_course(int user_id, const char *title, const char *description, int *out_course_id);
+
+/* Обновить курс (только владелец курса по teacher_id). */
+int db_update_course(int user_id, int course_id, const char *title, const char *description);
+
 int db_enroll(int user_id, int course_id);
 
 int db_list_lessons(int course_id, char *json_out, size_t cap);
