@@ -52,6 +52,40 @@ public partial class MainWindow : Window
         TxtLog.ScrollToEnd();
     }
 
+    // Пытается извлечь ok/error/user_id из JSON-ответа сервера.
+    private static bool TryParseOk(string json, out bool ok, out string? error, out int? userId)
+    {
+        ok = false;
+        error = null;
+        userId = null;
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+
+            if (root.TryGetProperty("ok", out var okEl) && okEl.ValueKind == JsonValueKind.True || okEl.ValueKind == JsonValueKind.False)
+            {
+                ok = okEl.GetBoolean();
+            }
+
+            if (root.TryGetProperty("error", out var errEl) && errEl.ValueKind == JsonValueKind.String)
+            {
+                error = errEl.GetString();
+            }
+
+            if (root.TryGetProperty("user_id", out var uidEl) && uidEl.ValueKind == JsonValueKind.Number)
+            {
+                userId = uidEl.GetInt32();
+            }
+
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     // Отправляет JSON-запрос серверу и возвращает строку ответа.
     private async Task<string?> SendAsync(object request)
     {
@@ -63,9 +97,17 @@ public partial class MainWindow : Window
         try
         {
             var line = JsonSerializer.Serialize(request, LmsTcpApi.JsonOpts);
-            var response = await LmsTcpApi.SendAsync(host, port, line);
+            AppendLog($">>> {host}:{port}\n{line}");
+
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            var response = await LmsTcpApi.SendAsync(host, port, line, cts.Token);
             AppendLog(response);
             return response;
+        }
+        catch (OperationCanceledException)
+        {
+            MessageBox.Show("Таймаут: сервер не отвечает (5 секунд).", "Ошибка сети", MessageBoxButton.OK, MessageBoxImage.Error);
+            return null;
         }
         catch (Exception ex)
         {
@@ -122,7 +164,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        await SendAsync(new
+        var resp = await SendAsync(new
         {
             action = "register",
             name,
@@ -130,6 +172,25 @@ public partial class MainWindow : Window
             password,
             role
         });
+
+        if (resp is null)
+        {
+            return;
+        }
+
+        if (TryParseOk(resp, out var ok, out var error, out var userId) && ok)
+        {
+            if (userId is not null)
+            {
+                _userId = userId;
+                RefreshSessionText();
+            }
+            MessageBox.Show("Регистрация успешна.", "LMS", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        else if (!string.IsNullOrWhiteSpace(error))
+        {
+            MessageBox.Show(error, "Ошибка регистрации", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     // Выполняет вход и сохраняет user_id в текущей сессии клиента.
@@ -149,23 +210,14 @@ public partial class MainWindow : Window
             return;
         }
 
-        try
+        _userId = null;
+        if (TryParseOk(resp, out var ok, out var error, out var userId) && ok && userId is not null)
         {
-            using var doc = JsonDocument.Parse(resp);
-            var root = doc.RootElement;
-            if (root.TryGetProperty("ok", out var ok) && ok.GetBoolean() &&
-                root.TryGetProperty("user_id", out var uid))
-            {
-                _userId = uid.GetInt32();
-            }
-            else
-            {
-                _userId = null;
-            }
+            _userId = userId.Value;
         }
-        catch
+        else if (!string.IsNullOrWhiteSpace(error))
         {
-            _userId = null;
+            MessageBox.Show(error, "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         RefreshSessionText();

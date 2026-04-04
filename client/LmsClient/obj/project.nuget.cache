@@ -1,8 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "BHxYhCEewUY=",
+  "dgSpecHash": "owMSpMdBQz0=",
   "success": true,
-  "projectFilePath": "a:\\PolyTech\\БАЗЫ ДАННЫХ\\BD-Project\\client\\LmsClient\\LmsClient.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Mac\\Home\\Documents\\stydy\\БД\\BD-Project\\client\\LmsClient\\LmsClient.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\sergejstepanov\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.23\\microsoft.windowsdesktop.app.ref.8.0.23.nupkg.sha512",
+    "C:\\Users\\sergejstepanov\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.23\\microsoft.netcore.app.ref.8.0.23.nupkg.sha512",
+    "C:\\Users\\sergejstepanov\\.nuget\\packages\\microsoft.netcore.app.host.win-arm64\\8.0.23\\microsoft.netcore.app.host.win-arm64.8.0.23.nupkg.sha512",
+    "C:\\Users\\sergejstepanov\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.23\\microsoft.aspnetcore.app.ref.8.0.23.nupkg.sha512"
+  ],
   "logs": []
 }

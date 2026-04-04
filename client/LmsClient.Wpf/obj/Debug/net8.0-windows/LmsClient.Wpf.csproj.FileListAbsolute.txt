@@ -18,3 +18,24 @@ A:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8
 A:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.pdb
 A:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.genruntimeconfig.cache
 A:\PolyTech\БАЗЫ ДАННЫХ\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\ref\LmsClient.Wpf.dll
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\LmsClient.Wpf.exe
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\LmsClient.Wpf.deps.json
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\LmsClient.Wpf.runtimeconfig.json
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\LmsClient.Wpf.dll
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\bin\Debug\net8.0-windows\LmsClient.Wpf.pdb
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\MainWindow.baml
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\App.baml
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\MainWindow.g.cs
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\App.g.cs
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf_MarkupCompile.cache
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.g.resources
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.GeneratedMSBuildEditorConfig.editorconfig
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.AssemblyInfoInputs.cache
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.AssemblyInfo.cs
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.csproj.CoreCompileInputs.cache
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.sourcelink.json
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.dll
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\refint\LmsClient.Wpf.dll
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.pdb
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\LmsClient.Wpf.genruntimeconfig.cache
+C:\Mac\Home\Documents\stydy\БД\BD-Project\client\LmsClient.Wpf\obj\Debug\net8.0-windows\ref\LmsClient.Wpf.dll
