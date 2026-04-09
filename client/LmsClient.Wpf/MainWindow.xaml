@@ -50,13 +50,6 @@
                     <Button x:Name="BtnSshTunnel" Content="Подключиться" Padding="12,4" Click="BtnSshTunnel_Click"
                             ToolTip="Встроенный туннель: локальный порт из поля «Порт» к адресу LMS на стороне сервера."/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                    <TextBlock Text="LMS на сервере (куда проброс):" VerticalAlignment="Center" FontSize="11" Foreground="#666"/>
-                    <TextBox x:Name="TxtSshRemoteBind" Width="120" Margin="8,0,0,0" Text="127.0.0.1"
-                             ToolTip="Если после SSH вы на той же машине, что и ./lms-server — 127.0.0.1. Если LMS на другой ВМ в сети — её IP (напр. 192.168.77.249)."/>
-                </StackPanel>
-                <TextBlock Margin="0,6,0,0" FontSize="11" Foreground="#555" TextWrapping="Wrap"
-                           Text="«Подключиться» поднимает туннель внутри приложения (SSH.NET). Повторное нажатие — отключить. Пароль только в памяти до закрытия окна."/>
             </StackPanel>
         </Border>
 
